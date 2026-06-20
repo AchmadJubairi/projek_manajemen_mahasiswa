@@ -1,0 +1,72 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h2><i class="bi bi-sort-up"></i> Sorting Data Mahasiswa</h2>
+<hr>
+
+<div class="row">
+    <div class="col-md-12">
+        <div class="d-flex flex-wrap gap-2 mb-3">
+            <a href="{{ url_for('sorting') }}?metode=1" class="btn btn-outline-primary">
+                <i class="bi bi-sort-alpha-up"></i> 1. Nama (Bubble)
+            </a>
+            <a href="{{ url_for('sorting') }}?metode=2" class="btn btn-outline-success">
+                <i class="bi bi-sort-numeric-up"></i> 2. NIM (Insertion)
+            </a>
+            <a href="{{ url_for('sorting') }}?metode=3" class="btn btn-outline-info">
+                <i class="bi bi-sort-down"></i> 3. IPK (Selection)
+            </a>
+            <a href="{{ url_for('sorting') }}?metode=4" class="btn btn-outline-warning">
+                <i class="bi bi-sort-numeric-up"></i> 4. ID (Merge)
+            </a>
+            <a href="{{ url_for('sorting') }}?metode=5" class="btn btn-outline-danger">
+                <i class="bi bi-sort-alpha-up"></i> 5. Jurusan (Shell)
+            </a>
+        </div>
+    </div>
+</div>
+
+{% if nama_metode %}
+<div class="alert alert-success">
+    <i class="bi bi-check-circle"></i> 
+    <strong>Hasil Sorting:</strong> {{ nama_metode }} 
+    <span class="badge bg-primary ms-2">{{ total }} data</span>
+</div>
+
+<div class="table-responsive">
+    <table class="table table-striped table-hover">
+        <thead class="table-dark">
+            <tr>
+                <th>ID</th>
+                <th>NIM</th>
+                <th>Nama</th>
+                <th>Umur</th>
+                <th>Jurusan</th>
+                <th>IPK</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for m in hasil %}
+            <tr>
+                <td>{{ m.id }}</td>
+                <td>{{ m.nim }}</td>
+                <td>{{ m.nama }}</td>
+                <td>{{ m.umur }}</td>
+                <td>{{ m.jurusan }}</td>
+                <td>
+                    <span class="badge {% if m.ipk >= 3.5 %}bg-success{% elif m.ipk >= 2.5 %}bg-warning{% else %}bg-danger{% endif %}">
+                        {{ "%.2f"|format(m.ipk) }}
+                    </span>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% else %}
+<div class="alert alert-info">
+    <i class="bi bi-info-circle"></i> 
+    Klik salah satu tombol sorting di atas untuk mengurutkan data mahasiswa
+</div>
+{% endif %}
+{% endblock %}

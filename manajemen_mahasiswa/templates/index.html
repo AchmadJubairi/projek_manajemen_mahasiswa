@@ -1,0 +1,74 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-12 text-center">
+        <h1 class="display-4">📚 Manajemen Data Mahasiswa</h1>
+        <p class="lead">Aplikasi sederhana untuk mengelola data mahasiswa</p>
+        <hr>
+    </div>
+</div>
+
+<div class="row mt-4">
+    <div class="col-md-3">
+        <div class="card text-center bg-primary text-white">
+            <div class="card-body">
+                <h1 class="display-4">{{ stat.total }}</h1>
+                <p><i class="bi bi-people-fill"></i> Total Mahasiswa</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card text-center bg-success text-white">
+            <div class="card-body">
+                <h1 class="display-4">{{ "%.2f"|format(stat.rata_rata_ipk) if stat.total > 0 else '-' }}</h1>
+                <p><i class="bi bi-bar-chart-fill"></i> Rata-rata IPK</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card text-center bg-warning text-white">
+            <div class="card-body">
+                <h1 class="display-4">{{ "%.2f"|format(stat.ipk_tertinggi) if stat.total > 0 else '-' }}</h1>
+                <p><i class="bi bi-trophy-fill"></i> IPK Tertinggi</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card text-center bg-info text-white">
+            <div class="card-body">
+                <h1 class="display-4">{{ stat.jumlah_jurusan if stat.total > 0 else '-' }}</h1>
+                <p><i class="bi bi-book-fill"></i> Jumlah Jurusan</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row mt-5">
+    <div class="col-md-12">
+        <h3><i class="bi bi-speedometer2"></i> Menu Cepat</h3>
+        <div class="d-grid gap-2 d-md-flex">
+            <a href="{{ url_for('tambah') }}" class="btn btn-primary btn-lg">
+                <i class="bi bi-plus-circle"></i> Tambah Data
+            </a>
+            <a href="{{ url_for('daftar') }}" class="btn btn-success btn-lg">
+                <i class="bi bi-list-ul"></i> Lihat Data
+            </a>
+            <a href="{{ url_for('cari') }}" class="btn btn-info btn-lg">
+                <i class="bi bi-search"></i> Cari Data
+            </a>
+        </div>
+    </div>
+</div>
+
+{% if session.username %}
+<div class="row mt-4">
+    <div class="col-md-12">
+        <div class="alert alert-info">
+            <i class="bi bi-person-circle"></i> Login sebagai: <strong>{{ session.nama }}</strong>
+            <span class="badge bg-secondary ms-2">v1.0</span>
+        </div>
+    </div>
+</div>
+{% endif %}
+{% endblock %}

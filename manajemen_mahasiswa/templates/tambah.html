@@ -1,0 +1,78 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <div class="card shadow">
+            <div class="card-header bg-primary text-white">
+                <h4><i class="bi bi-plus-circle"></i> Tambah Data Mahasiswa</h4>
+            </div>
+            <div class="card-body">
+                <form method="POST">
+                    <div class="mb-3">
+                        <label for="nama" class="form-label">Nama Lengkap</label>
+                        <input type="text" class="form-control" id="nama" name="nama" placeholder="Masukkan nama" required>
+                        <small class="text-muted">Minimal 2 karakter, hanya huruf</small>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label for="umur" class="form-label">Umur</label>
+                        <input type="number" class="form-control" id="umur" name="umur" placeholder="Masukkan umur" required>
+                        <small class="text-muted">0 - 150 tahun</small>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label for="nim" class="form-label">NIM</label>
+                        <input type="text" class="form-control" id="nim" name="nim" placeholder="Masukkan NIM" required>
+                        <small class="text-muted">Minimal 8 karakter, huruf dan angka</small>
+                    </div>
+                    
+                    <!-- JURUSAN DROPDOWN -->
+                    <div class="mb-3">
+                        <label for="jurusan" class="form-label">Jurusan</label>
+                        <select class="form-select" id="jurusan" name="jurusan" required>
+                            <option value="">-- Pilih Jurusan --</option>
+                            <option value="Teknik Informatika">💻 Teknik Informatika</option>
+                            <option value="Sistem Informasi">📊 Sistem Informasi</option>
+                            <option value="Teknik Elektro">⚡ Teknik Elektro</option>
+                            <option value="Teknik Mesin">🔧 Teknik Mesin</option>
+                            <option value="Teknik Sipil">🏗️ Teknik Sipil</option>
+                            <option value="Teknik Industri">🏭 Teknik Industri</option>
+                            <option value="Teknik Kimia">🧪 Teknik Kimia</option>
+                            <option value="Arsitektur">🏛️ Arsitektur</option>
+                            <option value="Manajemen">📈 Manajemen</option>
+                            <option value="Akuntansi">💰 Akuntansi</option>
+                            <option value="Ekonomi">📉 Ekonomi</option>
+                            <option value="Hukum">⚖️ Hukum</option>
+                            <option value="Psikologi">🧠 Psikologi</option>
+                            <option value="Kedokteran">🏥 Kedokteran</option>
+                            <option value="Farmasi">💊 Farmasi</option>
+                            <option value="Pendidikan">📚 Pendidikan</option>
+                            <option value="Bahasa Inggris">🌍 Bahasa Inggris</option>
+                            <option value="Desain Komunikasi Visual">🎨 Desain Komunikasi Visual</option>
+                            <option value="Ilmu Komunikasi">📡 Ilmu Komunikasi</option>
+                            <option value="Hubungan Internasional">🌏 Hubungan Internasional</option>
+                        </select>
+                        <small class="text-muted">Pilih jurusan dari daftar</small>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label for="ipk" class="form-label">IPK</label>
+                        <input type="number" step="0.01" class="form-control" id="ipk" name="ipk" placeholder="0.00 - 4.00" required>
+                        <small class="text-muted">0.0 - 4.0</small>
+                    </div>
+                    
+                    <div class="d-grid gap-2 d-md-flex">
+                        <button type="submit" class="btn btn-primary">
+                            <i class="bi bi-save"></i> Simpan
+                        </button>
+                        <a href="{{ url_for('daftar') }}" class="btn btn-secondary">
+                            <i class="bi bi-arrow-left"></i> Batal
+                        </a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

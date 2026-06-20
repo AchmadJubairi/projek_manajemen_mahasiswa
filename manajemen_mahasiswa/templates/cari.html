@@ -1,0 +1,110 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h2><i class="bi bi-search"></i> Cari Data Mahasiswa</h2>
+<hr>
+
+<form method="POST">
+    <div class="row g-3">
+        <div class="col-md-4">
+            <select name="metode" class="form-select" required>
+                <option value="">Pilih Metode</option>
+                <option value="nama" {% if metode=='nama' %}selected{% endif %}>
+                    Nama (Sequential)
+                </option>
+                <option value="nim" {% if metode=='nim' %}selected{% endif %}>
+                    NIM (Linear)
+                </option>
+                <option value="jurusan" {% if metode=='jurusan' %}selected{% endif %}>
+                    Jurusan (Linear)
+                </option>
+                <option value="ipk" {% if metode=='ipk' %}selected{% endif %}>
+                    IPK (Binary)
+                </option>
+            </select>
+        </div>
+        <div class="col-md-5">
+            <!-- Jika metode jurusan, tampilkan dropdown -->
+            {% if metode == 'jurusan' %}
+            <select name="keyword" class="form-select">
+                <option value="">-- Pilih Jurusan --</option>
+                <option value="Teknik Informatika" {% if keyword == 'Teknik Informatika' %}selected{% endif %}>
+                    💻 Teknik Informatika
+                </option>
+                <option value="Sistem Informasi" {% if keyword == 'Sistem Informasi' %}selected{% endif %}>
+                    📊 Sistem Informasi
+                </option>
+                <option value="Teknik Elektro" {% if keyword == 'Teknik Elektro' %}selected{% endif %}>
+                    ⚡ Teknik Elektro
+                </option>
+                <option value="Teknik Mesin" {% if keyword == 'Teknik Mesin' %}selected{% endif %}>
+                    🔧 Teknik Mesin
+                </option>
+                <option value="Teknik Sipil" {% if keyword == 'Teknik Sipil' %}selected{% endif %}>
+                    🏗️ Teknik Sipil
+                </option>
+                <option value="Manajemen" {% if keyword == 'Manajemen' %}selected{% endif %}>
+                    📈 Manajemen
+                </option>
+                <option value="Akuntansi" {% if keyword == 'Akuntansi' %}selected{% endif %}>
+                    💰 Akuntansi
+                </option>
+                <option value="Hukum" {% if keyword == 'Hukum' %}selected{% endif %}>
+                    ⚖️ Hukum
+                </option>
+                <option value="Psikologi" {% if keyword == 'Psikologi' %}selected{% endif %}>
+                    🧠 Psikologi
+                </option>
+                <option value="Kedokteran" {% if keyword == 'Kedokteran' %}selected{% endif %}>
+                    🏥 Kedokteran
+                </option>
+            </select>
+            {% else %}
+            <input type="text" name="keyword" class="form-control" 
+                   placeholder="Masukkan kata kunci..." value="{{ keyword }}">
+            {% endif %}
+        </div>
+        <div class="col-md-3">
+            <button type="submit" class="btn btn-primary w-100">
+                <i class="bi bi-search"></i> Cari
+            </button>
+        </div>
+    </div>
+</form>
+
+<hr>
+
+{% if hasil %}
+<h5><i class="bi bi-check-circle text-success"></i> Ditemukan {{ total }} data</h5>
+<div class="table-responsive">
+    <table class="table table-striped">
+        <thead class="table-dark">
+            <tr>
+                <th>ID</th>
+                <th>NIM</th>
+                <th>Nama</th>
+                <th>Jurusan</th>
+                <th>IPK</th>
+                <th>Aksi</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for m in hasil %}
+            <tr>
+                <td>{{ m.id }}</td>
+                <td>{{ m.nim }}</td>
+                <td>{{ m.nama }}</td>
+                <td>{{ m.jurusan }}</td>
+                <td>{{ "%.2f"|format(m.ipk) }}</td>
+                <td>
+                    <a href="{{ url_for('update', id=m.id) }}" class="btn btn-warning btn-sm">
+                        <i class="bi bi-pencil"></i>
+                    </a>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endif %}
+{% endblock %}

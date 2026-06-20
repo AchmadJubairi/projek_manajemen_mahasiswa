@@ -1,0 +1,26 @@
+/* Styling untuk dropdown */
+.form-select {
+    cursor: pointer;
+    transition: border-color 0.3s;
+}
+
+.form-select:hover {
+    border-color: #0d6efd;
+}
+
+.form-select:focus {
+    border-color: #0d6efd;
+    box-shadow: 0 0 0 0.25rem rgba(13, 110, 253, 0.25);
+}
+
+/* Dark mode untuk dropdown */
+[data-bs-theme="dark"] .form-select {
+    background-color: #343a40;
+    color: #f8f9fa;
+    border-color: #555;
+}
+
+[data-bs-theme="dark"] .form-select option {
+    background-color: #343a40;
+    color: #f8f9fa;
+}

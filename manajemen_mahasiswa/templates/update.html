@@ -1,0 +1,115 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <div class="card shadow">
+            <div class="card-header bg-warning text-dark">
+                <h4><i class="bi bi-pencil"></i> Update Data Mahasiswa</h4>
+            </div>
+            <div class="card-body">
+                <form method="POST">
+                    <div class="mb-3">
+                        <label class="form-label">Nama</label>
+                        <input type="text" class="form-control" name="nama" value="{{ data.nama }}">
+                        <small class="text-muted">Kosongkan jika tidak diubah</small>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label class="form-label">Umur</label>
+                        <input type="number" class="form-control" name="umur" value="{{ data.umur }}">
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label class="form-label">NIM</label>
+                        <input type="text" class="form-control" name="nim" value="{{ data.nim }}">
+                    </div>
+                    
+                    <!-- JURUSAN DROPDOWN DENGAN VALUE SEBELUMNYA -->
+                    <div class="mb-3">
+                        <label class="form-label">Jurusan</label>
+                        <select class="form-select" name="jurusan">
+                            <option value="">-- Pilih Jurusan --</option>
+                            <option value="Teknik Informatika" {% if data.jurusan == 'Teknik Informatika' %}selected{% endif %}>
+                                💻 Teknik Informatika
+                            </option>
+                            <option value="Sistem Informasi" {% if data.jurusan == 'Sistem Informasi' %}selected{% endif %}>
+                                📊 Sistem Informasi
+                            </option>
+                            <option value="Teknik Elektro" {% if data.jurusan == 'Teknik Elektro' %}selected{% endif %}>
+                                ⚡ Teknik Elektro
+                            </option>
+                            <option value="Teknik Mesin" {% if data.jurusan == 'Teknik Mesin' %}selected{% endif %}>
+                                🔧 Teknik Mesin
+                            </option>
+                            <option value="Teknik Sipil" {% if data.jurusan == 'Teknik Sipil' %}selected{% endif %}>
+                                🏗️ Teknik Sipil
+                            </option>
+                            <option value="Teknik Industri" {% if data.jurusan == 'Teknik Industri' %}selected{% endif %}>
+                                🏭 Teknik Industri
+                            </option>
+                            <option value="Teknik Kimia" {% if data.jurusan == 'Teknik Kimia' %}selected{% endif %}>
+                                🧪 Teknik Kimia
+                            </option>
+                            <option value="Arsitektur" {% if data.jurusan == 'Arsitektur' %}selected{% endif %}>
+                                🏛️ Arsitektur
+                            </option>
+                            <option value="Manajemen" {% if data.jurusan == 'Manajemen' %}selected{% endif %}>
+                                📈 Manajemen
+                            </option>
+                            <option value="Akuntansi" {% if data.jurusan == 'Akuntansi' %}selected{% endif %}>
+                                💰 Akuntansi
+                            </option>
+                            <option value="Ekonomi" {% if data.jurusan == 'Ekonomi' %}selected{% endif %}>
+                                📉 Ekonomi
+                            </option>
+                            <option value="Hukum" {% if data.jurusan == 'Hukum' %}selected{% endif %}>
+                                ⚖️ Hukum
+                            </option>
+                            <option value="Psikologi" {% if data.jurusan == 'Psikologi' %}selected{% endif %}>
+                                🧠 Psikologi
+                            </option>
+                            <option value="Kedokteran" {% if data.jurusan == 'Kedokteran' %}selected{% endif %}>
+                                🏥 Kedokteran
+                            </option>
+                            <option value="Farmasi" {% if data.jurusan == 'Farmasi' %}selected{% endif %}>
+                                💊 Farmasi
+                            </option>
+                            <option value="Pendidikan" {% if data.jurusan == 'Pendidikan' %}selected{% endif %}>
+                                📚 Pendidikan
+                            </option>
+                            <option value="Bahasa Inggris" {% if data.jurusan == 'Bahasa Inggris' %}selected{% endif %}>
+                                🌍 Bahasa Inggris
+                            </option>
+                            <option value="Desain Komunikasi Visual" {% if data.jurusan == 'Desain Komunikasi Visual' %}selected{% endif %}>
+                                🎨 Desain Komunikasi Visual
+                            </option>
+                            <option value="Ilmu Komunikasi" {% if data.jurusan == 'Ilmu Komunikasi' %}selected{% endif %}>
+                                📡 Ilmu Komunikasi
+                            </option>
+                            <option value="Hubungan Internasional" {% if data.jurusan == 'Hubungan Internasional' %}selected{% endif %}>
+                                🌏 Hubungan Internasional
+                            </option>
+                        </select>
+                        <small class="text-muted">Pilih jurusan dari daftar</small>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label class="form-label">IPK</label>
+                        <input type="number" step="0.01" class="form-control" name="ipk" value="{{ data.ipk }}">
+                    </div>
+                    
+                    <div class="d-grid gap-2 d-md-flex">
+                        <button type="submit" class="btn btn-warning">
+                            <i class="bi bi-save"></i> Update
+                        </button>
+                        <a href="{{ url_for('daftar') }}" class="btn btn-secondary">
+                            <i class="bi bi-arrow-left"></i> Batal
+                        </a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
